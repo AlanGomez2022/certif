@@ -79,10 +79,16 @@ const mesesCalificacion = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN',
   'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 const opcionesLetras = document.createElement('datalist');
 opcionesLetras.id = 'notas-en-letras';
-['CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE', 'DIEZ'].forEach((nota) => {
+['---', 'CUATRO', 'CINCO', 'SEIS', 'SIETE', 'OCHO', 'NUEVE', 'DIEZ'].forEach((nota) => {
   opcionesLetras.appendChild(new Option(nota, nota));
 });
 document.getElementById('contenido-calificaciones').appendChild(opcionesLetras);
+const opcionesNumeros = document.createElement('datalist');
+opcionesNumeros.id = 'notas-en-numeros';
+['---', '4', '5', '6', '7', '8', '9', '10'].forEach((nota) => {
+  opcionesNumeros.appendChild(new Option(nota, nota));
+});
+document.getElementById('contenido-calificaciones').appendChild(opcionesNumeros);
 
 function interpretarNota(valor) {
   const texto = valor.trim().replace(',', '.');
@@ -151,13 +157,13 @@ Object.entries(materiasPorAnio).forEach(([anio, materias]) => {
       return input;
     }
     const nota = agregarCampo('input', 'nota', 'Calificación numérica');
-    nota.inputMode = 'decimal';
-    nota.title = 'Nota de 0 a 10. Se admiten decimales con coma o punto.';
+    nota.setAttribute('list', opcionesNumeros.id);
+    nota.title = 'Nota de 0 a 10, con decimales con coma o punto, o --- para una materia sin nota.';
     notas.push(nota);
     nota.addEventListener('input', actualizarResumen);
     const letras = agregarCampo('input', 'letras', 'Calificación en letras');
     letras.setAttribute('list', opcionesLetras.id);
-    agregarCampo('select', 'condicion', 'Condición', ['---', '--', 'Regular', 'Equivalencia']);
+    agregarCampo('select', 'condicion', 'Condición', ['---', '--', 'Regular', 'Equivalencia', 'PENDIENTE']);
     agregarCampo('select', 'mes', 'Mes', ['---', ...mesesCalificacion]);
     const anios = ['---'];
     for (let numero = new Date().getFullYear(); numero >= 1900; numero--) anios.push(String(numero));
@@ -200,8 +206,8 @@ Object.entries(materiasPorAnio).forEach(([anio, materias]) => {
   function actualizarResumen() {
     const valores = notas.map((input) => {
       const valor = interpretarNota(input.value);
-      const invalida = input.value.trim() !== '' && valor === null;
-      input.setCustomValidity(invalida ? 'Ingresá una nota válida entre 0 y 10.' : '');
+      const invalida = !['', '---'].includes(input.value.trim()) && valor === null;
+      input.setCustomValidity(invalida ? 'Ingresá una nota válida entre 0 y 10 o ---.' : '');
       input.setAttribute('aria-invalid', String(invalida));
       return valor;
     });

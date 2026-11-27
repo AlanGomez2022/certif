@@ -1,0 +1,78 @@
+.login-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.5rem 2rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  text-align: center;
+  color: var(--text-light);
+}
+.login-logo { display: block; width: clamp(130px, 24vh, 190px); max-width: 100%; margin: 0 auto; }
+.login-page { transition: opacity 1s ease; }
+.login-intro .login-page { opacity: 0; pointer-events: none; }
+.login-intro .login-logo { visibility: hidden; }
+.login-intro.logo-moving .login-page { opacity: 1; }
+.login-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.login-splash img {
+  display: block;
+  opacity: 0;
+  width: min(75vw, 65svh, 440px);
+  height: auto;
+  transform-origin: top left;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-page { transition-duration: 0.15s; }
+}
+.login-card h1 { font-family: 'Montserrat', sans-serif; font-size: 1.35rem; font-weight: 500; }
+.login-description { margin: 0.5rem 0 1rem; font-size: 0.8rem; color: var(--text-muted); }
+#login-form { display: flex; flex-direction: column; text-align: left; gap: 0.4rem; }
+#login-form label { font-size: 0.8rem; margin-top: 0.3rem; }
+#login-form input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-light);
+  font: inherit;
+}
+#login-form input:focus-visible { outline: 2px solid #83aaff; outline-offset: 2px; }
+#login-error { min-height: 1.2rem; color: #ffadb4; font-size: 0.8rem; }
+#login-form button {
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--bordo), var(--azul));
+  color: #fff;
+  font: inherit;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+@media (max-height: 600px) {
+  .login-page { gap: 0.5rem; padding: 0.5rem; }
+  .login-card { padding: 0.75rem 1.5rem; }
+  .login-logo { width: 100px; }
+  .login-description { margin: 0.3rem 0; }
+  #login-form input, #login-form button { padding: 0.4rem 0.65rem; }
+}

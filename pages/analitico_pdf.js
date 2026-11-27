@@ -103,7 +103,7 @@ globalThis.AnaliticoPDF = (() => {
       lista.forEach((materia, i) => {
         const clave = (campo) => valor(`${curso.id}-${campo}-${i + 1}`);
         const nota = numeroNota(clave('nota'));
-        if (clave('nota') && nota === null) throw new Error(`La nota de ${materia} (${curso.id}) no es válida.`);
+        if (clave('nota') && clave('nota') !== '---' && nota === null) throw new Error(`La nota de ${materia} (${curso.id}) no es válida.`);
         notas.push(nota);
         const valores = [clave('nota'), clave('letras'), clave('condicion'), clave('mes'), clave('anio'), clave('establecimiento')];
         const top = curso.filas[i];
