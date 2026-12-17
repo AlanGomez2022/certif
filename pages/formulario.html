@@ -20,7 +20,7 @@
 
   <div class="page">
     <nav class="topnav">
-      <a href="seleccion.html" class="back-btn" id="back-link">← VOLVER</a>
+      <a href="../index.html" class="back-btn" id="back-link">← VOLVER</a>
       <span id="tipo-badge" class="tipo-badge"></span>
     </nav>
 
@@ -114,7 +114,7 @@
     // ── Parámetros ──────────────────────────────────────────────────────────
     const params = new URLSearchParams(window.location.search);
     const tipo  = params.get('tipo')  || 'regular';
-    const nivel = params.get('nivel') || 'primaria';
+    const nivel = SucdaAuth.nivel() || 'primaria';
 
     // ── Config por nivel ────────────────────────────────────────────────────
     const NIVELES = {
@@ -163,7 +163,6 @@
     badge.className = `tipo-badge ${tipo}`;
     badge.textContent = tipo === 'regular' ? 'Alumno Regular' : 'Certificado de Pase';
 
-    document.getElementById('back-link').href = `seleccion.html?tipo=${tipo}`;
 
     document.getElementById('btn-submit').textContent =
       tipo === 'regular' ? 'Generar certificado' : 'Generar certificado de pase';

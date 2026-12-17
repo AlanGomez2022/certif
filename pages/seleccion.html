@@ -19,13 +19,11 @@
   <div class="bg-lines"></div>
 
   <div class="page">
-    <a href="../index.html" class="back-btn">← VOLVER AL MENÚ</a>
+    <a href="../index.html" class="back-btn" id="volver-menu" hidden>← VOLVER AL MENÚ</a>
+    <button type="button" class="logout-btn" id="cerrar-sesion">CERRAR SESIÓN</button>
 
     <header class="header">
       <p class="header-eyebrow">Instituto Privado Antonio Toro</p>
-      <div id="tipo-badge" class="tipo-badge"></div>
-      <div class="header-line"></div>
-      <br>
       <h1>Seleccioná el <span>nivel</span></h1>
       <div class="header-line"></div>
     </header>
@@ -33,17 +31,17 @@
     <p class="subtitle">Elegí la institución para continuar</p>
 
     <div class="logos-grid">
-      <a id="link-jardin" href="#" class="logo-card">
+      <a href="../index.html" data-nivel="jardin" class="logo-card">
         <img src="../images/logoJard.png" alt="Nivel Inicial">
         <span class="logo-label">Nivel Inicial</span>
         <span class="logo-sub">Jardín</span>
       </a>
-      <a id="link-primaria" href="#" class="logo-card">
+      <a href="../index.html" data-nivel="primaria" class="logo-card">
         <img src="../images/logoPrim.png" alt="Nivel Primario">
         <span class="logo-label">Nivel Primario</span>
         <span class="logo-sub">Primaria</span>
       </a>
-      <a id="link-secundaria" href="#" class="logo-card">
+      <a href="../index.html" data-nivel="secundaria" class="logo-card">
         <img src="../images/logoSecu.png" alt="Nivel Secundario">
         <span class="logo-label">Nivel Secundario</span>
         <span class="logo-sub">Secundaria</span>
@@ -58,16 +56,19 @@
   </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const tipo = params.get('tipo') || 'regular';
-
-    const badge = document.getElementById('tipo-badge');
-    badge.className = `tipo-badge ${tipo}`;
-    badge.textContent = tipo === 'regular' ? 'Alumno Regular' : 'Certificado de Pase';
-
-    ['jardin','primaria','secundaria'].forEach(nivel => {
-      document.getElementById(`link-${nivel}`).href = `formulario.html?tipo=${tipo}&nivel=${nivel}`;
+    const nivelElegido = SucdaAuth.nivel();
+    // Si ya había un nivel elegido, se está cambiando: permitir volver y marcar el actual.
+    if (nivelElegido) {
+      document.getElementById('volver-menu').hidden = false;
+      document.querySelector(`[data-nivel="${nivelElegido}"]`).classList.add('actual');
+    }
+    document.querySelectorAll('[data-nivel]').forEach((enlace) => {
+      enlace.addEventListener('click', (event) => {
+        event.preventDefault();
+        SucdaAuth.elegirNivel(enlace.dataset.nivel);
+      });
     });
+    document.getElementById('cerrar-sesion').addEventListener('click', () => SucdaAuth.salir());
   </script>
 </body>
 </html>

@@ -19,7 +19,11 @@
   <div class="bg-lines"></div>
 
   <div class="page">
-    <div class="session-bar"><span>antoniotoro</span><button type="button" id="cerrar-sesion">CERRAR SESIÓN</button></div>
+    <div class="session-bar">
+      <span class="nivel-actual"><img id="nivel-logo" src="" alt=""><span id="nivel-nombre"></span></span>
+      <button type="button" id="cambiar-nivel">CAMBIAR NIVEL</button>
+      <span>antoniotoro</span><button type="button" id="cerrar-sesion">CERRAR SESIÓN</button>
+    </div>
     <header class="header">
       <p class="header-eyebrow">Instituto Privado Antonio Toro</p>
       <h1 class="brand"><img class="header-logo" src="images/logoSucda.png" alt="SUCDA"></h1>
@@ -29,34 +33,41 @@
 
     <p class="subtitle">Seleccioná el tipo de certificado que deseás emitir</p>
 
-    <nav class="menu-grid">
-      <a href="pages/seleccion.html?tipo=regular" class="menu-card card-regular">
+    <!-- data-niveles: niveles en los que se muestra cada botón. -->
+    <nav class="menu-grid" id="menu">
+      <a href="pages/formulario.html?tipo=regular" class="menu-card card-regular" data-niveles="jardin primaria secundaria">
         <div class="card-icon"><img class="icono" src="images/logoCertif.png" alt=""></div>
         <span class="card-label">Alumno Regular</span>
-        <span class="card-desc">Constancia de alumno regular<br>para todos los niveles</span>
+        <span class="card-desc">Constancia de alumno regular<br>del nivel seleccionado</span>
         <span class="card-arrow">CONTINUAR →</span>
       </a>
 
-      <a href="pages/seleccion.html?tipo=pase" class="menu-card card-pase">
+      <a href="pages/formulario.html?tipo=pase" class="menu-card card-pase" data-niveles="jardin primaria secundaria">
         <div class="card-icon"><img class="icono" src="images/logoPase.png" alt=""></div>
         <span class="card-label">Certificado de Pase</span>
-        <span class="card-desc">Solicitud o concesión de pase<br>para todos los niveles</span>
+        <span class="card-desc">Solicitud o concesión de pase<br>del nivel seleccionado</span>
         <span class="card-arrow">CONTINUAR →</span>
       </a>
-      <a href="pages/carga_calificaciones.html" class="menu-card card-analitico">
+      <a href="pages/carga_calificaciones.html" class="menu-card card-analitico" data-niveles="secundaria">
         <div class="card-icon"><img class="icono" src="images/analiticos.png" alt=""></div>
         <span class="card-label">Analítico Parcial</span>
         <span class="card-desc">Certificado analítico parcial<br>de estudios</span>
         <span class="card-arrow">CONTINUAR →</span>
       </a>
+      <a href="pages/estudios_tramite.html" class="menu-card card-tramite" data-niveles="secundaria">
+        <div class="card-icon"><img class="icono" src="images/certificados.png" alt=""></div>
+        <span class="card-label">Certificado de Estudios en Trámite</span>
+        <span class="card-desc">Constancias de analítico<br>y título en trámite</span>
+        <span class="card-arrow">CONTINUAR →</span>
+      </a>
 
-      <a href="pages/salidas.html" class="menu-card card-salidas">
+      <a href="pages/salidas.html" class="menu-card card-salidas" data-niveles="jardin primaria secundaria">
         <div class="card-icon"><img class="icono" src="images/bus.png" alt=""></div>
         <span class="card-label">Salidas Educativas</span>
         <span class="card-desc">Anexos y formularios<br>para salidas educativas</span>
         <span class="card-arrow">CONTINUAR →</span>
       </a>
-      <a href="pages/form_cons_general.html" class="menu-card card-general">
+      <a href="pages/form_cons_general.html" class="menu-card card-general" data-niveles="jardin primaria secundaria">
         <div class="card-icon"><img class="icono" src="images/constancia.png" alt=""></div>
         <span class="card-label">Constancia General</span>
         <span class="card-desc">Emisión de constancias<br>de carácter general</span>
@@ -70,6 +81,23 @@
   <span style="opacity: 0.35; font-size: 0.62rem; letter-spacing: 0.2em;">powered by Alan Gómez</span>
 </footer>
   </div>
-  <script>document.getElementById('cerrar-sesion').addEventListener('click', () => SucdaAuth.salir());</script>
+  <script>
+    const nivel = SucdaAuth.nivel();
+    if (nivel) {
+      const datosNivel = SucdaAuth.NIVELES[nivel];
+      document.getElementById('nivel-nombre').textContent = datosNivel.label;
+      document.getElementById('nivel-logo').src = SucdaAuth.logoNivel(nivel);
+      // Quitar (no solo ocultar) los botones de otros niveles, así la grilla y las animaciones se acomodan.
+      const menu = document.getElementById('menu');
+      menu.querySelectorAll('[data-niveles]').forEach((boton) => {
+        if (!boton.dataset.niveles.split(' ').includes(nivel)) boton.remove();
+      });
+      menu.classList.toggle('menu-reducido', menu.children.length <= 4);
+    }
+    document.getElementById('cambiar-nivel').addEventListener('click', () => {
+      window.location.href = 'pages/seleccion.html';
+    });
+    document.getElementById('cerrar-sesion').addEventListener('click', () => SucdaAuth.salir());
+  </script>
 </body>
 </html>

@@ -170,3 +170,17 @@ font-family: "Montserrat", sans-serif;
 @media (max-width: 600px) {
   .logos-grid { grid-template-columns: 1fr; max-width: 300px; }
 }
+
+/* ── Sesión y nivel actual ── */
+.back-btn[hidden] { display: none; }
+.logout-btn {
+  position: absolute; top: 2rem; right: 2rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--glass-border); border-radius: 6px;
+  background: var(--glass-bg); color: var(--text-light);
+  font: inherit; font-size: 0.7rem; letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.logout-btn:hover { background: rgba(255,255,255,0.12); }
+.logo-card.actual { border-color: rgba(200,150,160,0.55); }
+.logo-card.actual .logo-sub::after { content: ' · ACTUAL'; }

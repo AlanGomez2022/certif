@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUCDA</title>
+  <script src="../auth.js" data-niveles="secundaria"></script>
+  <link rel="icon" type="image/png" href="../images/logoSucda.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../index.css">
+  <style>
+    .topnav {
+      width: 100%; max-width: 800px;
+      display: flex; align-items: center; justify-content: space-between;
+      animation: fadeDown 0.6s ease both;
+    }
+    .back-btn {
+      font-size: 0.72rem; letter-spacing: 0.15em;
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--text-light); }
+    .tipo-badge {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.28rem 0.9rem; border-radius: 999px;
+      background: rgba(26,58,107,0.4); color: rgba(160,200,255,0.9);
+      border: 1px solid rgba(26,58,107,0.5);
+    }
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 800px; }
+    .menu-card.card-tramite::before { background: linear-gradient(135deg, rgba(107,26,42,0.25), rgba(26,58,107,0.25)); }
+    .card-tramite .card-icon { background: rgba(26,58,107,0.35); }
+    .menu-card.en-construccion { cursor: default; }
+    .menu-card.en-construccion:hover { transform: none; box-shadow: none; }
+    .menu-card.en-construccion:hover::before { opacity: 0; }
+    .card-estado {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.25rem 0.8rem; border-radius: 999px;
+      background: rgba(200,160,40,0.15); color: rgba(240,210,120,0.9);
+      border: 1px solid rgba(200,160,40,0.35);
+      position: relative; z-index: 1;
+    }
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; max-width: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="bg-lines"></div>
+
+  <div class="page">
+    <nav class="topnav">
+      <a href="../index.html" class="back-btn">← VOLVER AL MENÚ</a>
+      <span class="tipo-badge">Nivel Secundario</span>
+    </nav>
+
+    <header class="header">
+      <p class="header-eyebrow">Instituto Privado Antonio Toro</p>
+      <h1>Certificado de Estudios <span>en Trámite</span></h1>
+      <div class="header-line"></div>
+    </header>
+
+    <p class="subtitle">Seleccioná la constancia que necesitás emitir</p>
+
+    <nav class="menu-grid">
+      <!-- En construcción: cuando estén listas, cambiar <div> por <a href="..."> y quitar la clase en-construccion. -->
+      <div class="menu-card card-tramite en-construccion" aria-disabled="true">
+        <div class="card-icon"><img class="icono" src="../images/analiticos.png" alt=""></div>
+        <span class="card-label">Constancia de Analítico Parcial en Trámite</span>
+        <span class="card-desc">Constancia de analítico parcial<br>en trámite</span>
+        <span class="card-estado">En construcción</span>
+      </div>
+      <div class="menu-card card-tramite en-construccion" aria-disabled="true">
+        <div class="card-icon"><img class="icono" src="../images/egresado.png" alt=""></div>
+        <span class="card-label">Constancia de Título Secundario en Trámite</span>
+        <span class="card-desc">Constancia de título<br>secundario en trámite</span>
+        <span class="card-estado">En construcción</span>
+      </div>
+    </nav>
+
+    <footer class="footer">
+      SISTEMA ÚNICO DE CALIFICACIONES Y DOCUMENTACIÓN ACADÉMICA &nbsp;·&nbsp; SUCDA
+      <br>
+      <span style="opacity: 0.35; font-size: 0.62rem; letter-spacing: 0.2em;">powered by Alan Gómez</span>
+    </footer>
+  </div>
+</body>
+</html>
